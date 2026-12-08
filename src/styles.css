@@ -368,3 +368,13 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 .about__a { inset: 0; width: 100%; height: 100%; }
 .foot__banner { margin-bottom: 36px; }
 .foot__banner img { display: block; width: 100%; height: auto; border-radius: var(--r); }
+
+/* video reel */
+.reel { background: var(--navy); color: #fff; }
+.reel h2 { color: #fff; }
+.reel__frame { position: relative; margin-top: 28px; aspect-ratio: 16 / 9; border-radius: var(--r); overflow: hidden; background: #061432; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .7); }
+.reel__video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.reel__play { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border: 0; border-radius: 999px; background: var(--gold); color: var(--navy); font-size: 30px; cursor: pointer; transition: transform .2s var(--ease); }
+.reel__play:hover { transform: scale(1.06); }
+.reel__play[hidden] { display: none; }
+.reel :focus-visible { outline-color: var(--gold); }

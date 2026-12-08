@@ -126,6 +126,17 @@
   </div>
 </section>
 
+<section class="reel" id="reel" aria-labelledby="reel-title">
+  <div class="wrap">
+    <p class="eyebrow">CMRCET in motion</p>
+    <h2 id="reel-title">Campus, courts and the crowd</h2>
+    <div class="reel__frame">
+      <video class="reel__video" muted loop playsinline preload="none" poster="assets/video/cmrcet-reel-poster.webp" data-src="assets/video/cmrcet-reel.mp4" width="854" height="480" aria-label="Silent video of the CMRCET campus and its sports: kabaddi, kho kho, volleyball, football, basketball, cricket and indoor games"></video>
+      <button class="reel__play" type="button" aria-label="Play the video" hidden>&#9654;</button>
+    </div>
+  </div>
+</section>
+
 <section class="events" id="events" aria-labelledby="events-title">
   <div class="wrap">
     <div class="head">
@@ -393,6 +404,18 @@
   });
   m.addEventListener('click', e => { if (e.target.closest('a') && document.body.classList.contains('menu-open')) t.click(); });
   addEventListener('scroll', () => document.body.classList.toggle('scrolled', scrollY > 24), { passive: true });
+
+  const rv = document.querySelector('.reel__video'), rp = document.querySelector('.reel__play');
+  if (rv) {
+    const c = navigator.connection, lite = (c && (c.saveData || /2g/.test(c.effectiveType || ''))) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const load = () => { if (!rv.src) rv.src = rv.dataset.src; };
+    if (lite) {
+      rp.hidden = false;
+      rp.addEventListener('click', () => { load(); rv.controls = true; rv.play(); rp.hidden = true; });
+    } else if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) { load(); rv.play().catch(() => {}); } else if (rv.src) rv.pause(); }, { rootMargin: '200px 0px' }).observe(rv);
+    }
+  }
 </script>
 </body>
 </html>
