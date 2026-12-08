@@ -202,3 +202,55 @@ tbody tr:hover td { background: rgba(255, 255, 255, .05); }
   .lead__in { grid-template-columns: 1fr; }
   .lead__pic { max-width: 420px; }
 }
+
+/* Phone polish */
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  section:not(.hero) { padding: 64px 0; }
+  h2 { font-size: clamp(36px, 10vw, 44px); margin-bottom: 14px; }
+  .head { margin-bottom: 28px; }
+
+  .hero { padding: 92px 0 28px; }
+  .hero__in { gap: 16px; }
+  .hero__badge { width: 112px; }
+  .hero h1 { font-size: clamp(50px, 15vw, 64px); margin: 14px 0 16px; }
+  .hero__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+  .hero__actions .btn { padding: 0 12px; }
+  .hero__stats { margin-top: 32px; }
+  .hero__stats div { padding-top: 14px; }
+
+  .about__pics { aspect-ratio: 4 / 3; }
+  .facts { gap: 12px; margin-top: 24px; }
+  .facts span { font-size: 13px; line-height: 1.35; display: block; margin-top: 4px; }
+
+  /* Event cards become compact rows: photo left, details right */
+  .grid { gap: 14px; }
+  .card { display: grid; grid-template-columns: 112px 1fr; }
+  .card__img { aspect-ratio: auto; height: 100%; }
+  .card__body { gap: 10px; padding: 14px 14px 16px; }
+  .card h3 { font-size: 24px; }
+  .draws li { padding: 6px 0; font-size: 14px; }
+  .draws b { font-size: 18px; }
+  .card .btn { min-height: 44px; padding: 0 10px; font-size: 14px; letter-spacing: .05em; }
+
+  /* Prize table: drop the number column, keep rows on one line */
+  th:first-child, td:first-child { display: none; }
+  td, th { padding: 11px 16px; }
+  table { font-size: 15px; }
+  td:last-child { font-size: 17px; }
+
+  .lead__pic { aspect-ratio: 4 / 3; max-width: none; }
+  .lead__pic img { object-position: 60% 25%; }
+  .lead__role { font-size: 19px; }
+  .person { padding: 24px; }
+  .person__name { font-size: 36px; }
+  .contact .btn { width: 100%; }
+}
+@media (max-width: 360px) {
+  .card { grid-template-columns: 92px 1fr; }
+  .hero__actions { grid-template-columns: 1fr; }
+}
+@media (max-width: 400px) {
+  .card .btn .tail { display: none; }
+  .contact .btn { padding: 0 12px; }
+}
