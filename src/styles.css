@@ -364,3 +364,7 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 .ticks li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 2px; background: var(--gold); }
 @media (max-width: 1024px) { .glance { grid-template-columns: repeat(3, 1fr); } .about__cols { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .glance { grid-template-columns: 1fr 1fr; gap: 10px; } .glance strong { font-size: 26px; } .about__cols { grid-template-columns: 1fr; } }
+.about__pics { aspect-ratio: 4 / 3; }
+.about__a { inset: 0; width: 100%; height: 100%; }
+.foot__banner { margin-bottom: 36px; }
+.foot__banner img { display: block; width: 100%; height: auto; border-radius: var(--r); }
