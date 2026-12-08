@@ -254,3 +254,4 @@ tbody tr:hover td { background: rgba(255, 255, 255, .05); }
   .card .btn .tail { display: none; }
   .contact .btn { padding: 0 12px; }
 }
+.fee { margin-top: -10px; font: 600 13px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--orange); }
