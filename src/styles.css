@@ -280,3 +280,6 @@ tbody tr:hover td { background: rgba(255, 255, 255, .05); }
 .foot__ig { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border: 1px solid rgba(255, 255, 255, .25); border-radius: 999px; color: #fff; text-decoration: none; font-weight: 600; transition: background-color .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease); }
 .foot__ig:active { transform: scale(.97); }
 @media (hover: hover) { .foot__ig:hover { background: rgba(255, 255, 255, .1); border-color: #fff; } }
+
+/* No text selection (links and buttons still work) */
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
