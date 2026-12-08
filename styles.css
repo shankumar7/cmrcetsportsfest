@@ -276,3 +276,7 @@ tbody tr:hover td { background: rgba(255, 255, 255, .05); }
 @media (max-width: 900px) { .team { grid-template-columns: 1fr; gap: 14px; } }
 @media (max-width: 400px) { .mate { gap: 14px; } .mate img { width: 88px; height: 88px; } .mate__name { font-size: 24px; } }
 @media (min-width: 901px) { .mate img { width: 140px; height: 140px; } .mate { padding: 18px; gap: 24px; } }
+.foot__brand { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.foot__ig { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border: 1px solid rgba(255, 255, 255, .25); border-radius: 999px; color: #fff; text-decoration: none; font-weight: 600; transition: background-color .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease); }
+.foot__ig:active { transform: scale(.97); }
+@media (hover: hover) { .foot__ig:hover { background: rgba(255, 255, 255, .1); border-color: #fff; } }
