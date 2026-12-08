@@ -77,7 +77,7 @@ h3 { font-size: 30px; }
 .hero__lede strong { color: var(--gold-2); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
 .hero__badge { justify-self: end; width: min(100%, 400px); filter: drop-shadow(0 24px 40px rgba(0, 0, 0, .45)); }
-.hero__stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 48px; border-top: 1px solid rgba(255, 255, 255, .2); }
+.hero__stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 48px; border-top: 1px solid rgba(255, 255, 255, .2); }
 .hero__stats div { padding: 20px 0 0; }
 .hero__stats div + div { padding-left: 24px; border-left: 1px solid rgba(255, 255, 255, .2); }
 .hero__stats dt { font: 600 14px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .65); }
@@ -180,7 +180,7 @@ tbody tr:hover td { background: rgba(255, 255, 255, .05); }
 @media (max-width: 640px) {
   .grid { grid-template-columns: 1fr; }
   .hero__stats { grid-template-columns: repeat(2, 1fr); }
-  .hero__stats div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .hero__stats div:nth-child(3) { padding-left: 0; border-left: 0; grid-column: 1 / -1; }
   .hero__actions .btn { flex: 1 1 100%; }
   .facts strong { font-size: 34px; }
   td, th { padding-left: 14px; padding-right: 14px; }
