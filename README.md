@@ -4,7 +4,7 @@ The website for the Silver Jubilee sports fest of CMR College of Engineering & T
 
 **Live site:** https://cmrcetsportsfest.vercel.app/
 **Photo gallery:** https://cmrcetsportsfest.vercel.app/gallery.html
-**Register a team:** https://classcom.tech/events/cmrsportsfest (the form lives in the ClassCom app, one page per sport)
+**Register a team:** https://cmrcetsportsfest.vercel.app/register (shows a short "redirecting to ClassCom" screen, then opens https://classcom.tech/events/cmrsportsfest; `/register?sport=chess` opens that sport)
 
 ## What's on the site
 
