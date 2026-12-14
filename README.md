@@ -4,11 +4,11 @@ The website for the Silver Jubilee sports fest of CMR College of Engineering & T
 
 **Live site:** https://cmrcetsportsfest.vercel.app/
 **Photo gallery:** https://cmrcetsportsfest.vercel.app/gallery.html
-**Register a team:** https://forms.gle/yAzA4veEBu8L5NUH9
+**Register a team:** https://cmrcetsportsfest.vercel.app/register (shows a short "redirecting to ClassCom" screen, then opens https://classcom.tech/events/cmrsportsfest; `/register?sport=chess` opens that sport)
 
 ## What's on the site
 
-- Nine sports (cricket, kabaddi, kho kho, football, basketball, volleyball, table tennis, chess and carrom) with men's and women's draws, entry fees, and registration through the Google Form.
+- Nine sports (cricket, kabaddi, kho kho, football, basketball, volleyball, table tennis, chess and carrom) with men's and women's draws, entry fees, and online registration.
 - ₹2 Lakhs in prize money.
 - About CMRCET, the Principal, the Physical Director and the student sports contacts.
 - A gallery page with photos from the college's own Drive folders, grouped by sport.
