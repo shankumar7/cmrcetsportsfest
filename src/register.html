@@ -18,9 +18,11 @@
   .stage { position:relative; height:120px; margin-bottom:20px; }
   .ball { position:absolute; left:50%; bottom:14px; width:44px; height:44px; margin-left:-22px; border-radius:50%;
     background: radial-gradient(circle at 35% 30%, var(--gold-2), var(--gold) 55%, #b98310);
-    animation: bounce .9s cubic-bezier(.3,.6,.4,1) infinite alternate; }
+    }
+  .run .ball { animation: bounce .9s cubic-bezier(.3,.6,.4,1) infinite alternate; }
   .shadow { position:absolute; left:50%; bottom:6px; width:44px; height:8px; margin-left:-22px; border-radius:50%;
-    background:rgba(0,0,0,.35); animation: shadow .9s cubic-bezier(.3,.6,.4,1) infinite alternate; }
+    background:rgba(0,0,0,.35); opacity:.4; }
+  .run .shadow { animation: shadow .9s cubic-bezier(.3,.6,.4,1) infinite alternate; }
   @keyframes bounce { from { transform: translateY(0) scaleY(.85) } 12% { transform: translateY(0) scaleY(1) } to { transform: translateY(-78px) } }
   @keyframes shadow { from { transform: scale(1.2); opacity:.5 } to { transform: scale(.6); opacity:.15 } }
   h1 { font-size:1.7rem; line-height:1.15; margin:0 0 8px; font-weight:700; }
@@ -29,10 +31,11 @@
   .brand i { color:var(--cyan); font-style:normal; }
   .bar { height:6px; margin:22px auto 16px; border-radius:99px; background:rgba(255,255,255,.15); overflow:hidden; }
   .bar span { display:block; height:100%; width:100%; transform-origin:left; transform:scaleX(0);
-    background:linear-gradient(90deg, var(--gold), var(--cyan)); animation: fill 2.6s ease-out forwards; }
+    background:linear-gradient(90deg, var(--gold), var(--cyan)); }
+  .run .bar span { animation: fill 3.2s cubic-bezier(.25,.6,.35,1) forwards; }
   @keyframes fill { to { transform: scaleX(1) } }
   a.go { color:var(--gold-2); font-weight:600; }
-  @media (prefers-reduced-motion: reduce) { .ball, .shadow { animation:none } .ball { bottom:40px } .bar span { animation-duration:.01s } }
+  @media (prefers-reduced-motion: reduce) { .run .ball, .run .shadow { animation:none } .ball { bottom:40px } }
 </style>
 </head>
 <body>
@@ -49,7 +52,21 @@
   var s = new URLSearchParams(location.search).get('sport');
   var url = 'https://classcom.tech/events/cmrsportsfest' + (SPORTS.indexOf(s) > -1 ? '/' + s : '');
   document.getElementById('go').href = url;
-  setTimeout(function () { location.replace(url); }, 2600);
+  // Start only when the page is really on screen. Browsers can preload or prerender a page in the
+  // background, and a plain timer would run out before anyone has seen it.
+  var started = false;
+  function start() {
+    if (started) return; started = true;
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      document.body.classList.add('run');
+      setTimeout(function () { location.replace(url); }, 3200);
+    }); });
+  }
+  function ready() { return document.visibilityState === 'visible' && !document.prerendering; }
+  function check() { if (ready()) start(); }
+  document.addEventListener('visibilitychange', check);
+  document.addEventListener('prerenderingchange', check);
+  check();
 </script>
 </body>
 </html>
