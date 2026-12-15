@@ -6,6 +6,10 @@ The website for the Silver Jubilee sports fest of CMR College of Engineering & T
 **Photo gallery:** https://cmrcetsportsfest.vercel.app/gallery.html
 **Register a team:** https://cmrcetsportsfest.vercel.app/register (shows a short "redirecting to ClassCom" screen, then opens https://classcom.tech/events/cmrsportsfest; `/register?sport=chess` opens that sport)
 
+## Architecture diagram
+
+[![Architecture diagram for shankumar7/cmrcetsportsfest](https://gitdiagram.com/shankumar7/cmrcetsportsfest/diagram.png)](https://gitdiagram.com/shankumar7/cmrcetsportsfest)
+
 ## What's on the site
 
 - Nine sports (cricket, kabaddi, kho kho, football, basketball, volleyball, table tennis, chess and carrom) with men's and women's draws, entry fees, and online registration.
